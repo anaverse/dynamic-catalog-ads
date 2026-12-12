@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Blocks the commit if a staged file leaks branding, personal paths or secrets.
+# Enable once per clone: git config core.hooksPath .githooks
+# Scans the staged blobs (what will actually be committed), including renames.
+set -euo pipefail
+python3 scripts/brand-scan.py --staged
